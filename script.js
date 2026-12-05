@@ -164,7 +164,12 @@ function makeEpisodeCard(episode) {
   card.className = "episode-card";
 
   const title = document.createElement("h2");
-  title.textContent = `${episode.name || "Untitled episode"} - ${makeEpisodeCode(episode.season, episode.number)}`;
+  const link = document.createElement("a");
+  link.href = toHttps(episode.url);
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = `${episode.name || "Untitled episode"} - ${makeEpisodeCode(episode.season, episode.number)}`;
+  title.append(link);
   card.append(title);
 
   if (episode.image?.medium) {
